@@ -1,256 +1,754 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#081a30">
-<meta name="description" content="Bakwena Ba Mogapi Security Projects — security, CCTV, alarms, guarding and technology solutions.">
-<title>Bakwena Ba Mogapi Security Projects</title>
-<style>
-:root{--navy:#081a30;--navy2:#102b49;--orange:#e89a3c;--cream:#f6f8fb;--ink:#15263a;--muted:#65758a;--white:#fff;--line:#e5eaf0;--shadow:0 18px 50px rgba(4,19,37,.13)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-button,a{ -webkit-tap-highlight-color:transparent}
-img{max-width:100%;display:block}
-.container{width:min(1160px,92%);margin:auto}
-.topbar{background:#061326;color:#dce7f2;font-size:.84rem;padding:8px 0}
-.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.site-header{position:sticky;top:0;z-index:50;background:rgba(8,26,48,.97);backdrop-filter:blur(12px);box-shadow:0 6px 24px #06132622}
-.nav-wrap{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;color:white;font-weight:850;letter-spacing:.035em;line-height:1.15}
-.brand-mark{width:44px;height:44px;border:2px solid var(--orange);border-radius:13px;display:grid;place-items:center;color:var(--orange);font-size:1.35rem}
-.brand small{display:block;color:#b7c7d8;font-size:.67rem;letter-spacing:.18em;margin-top:5px}
-.nav-links{display:flex;align-items:center;gap:22px;color:#edf4fb;font-size:.91rem}
-.nav-links a{transition:color .2s}
-.nav-links a:hover{color:var(--orange)}
-.menu-btn{display:none;background:none;border:1px solid #ffffff44;color:white;border-radius:10px;padding:9px 12px;font-size:1.2rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:10px;padding:13px 19px;font-weight:750;cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s;position:relative;overflow:hidden}
-.btn:hover{transform:translateY(-3px);box-shadow:0 10px 26px #e89a3c44}
-.btn:active{transform:scale(.96);filter:brightness(1.25)}
-.btn-primary{background:var(--orange);color:#17263a}
-.btn-ghost{border:1px solid #ffffff77;color:white;background:#ffffff0c}
-.hero{min-height:650px;display:grid;align-items:center;color:white;position:relative;overflow:hidden;background:linear-gradient(100deg,#07172ceF 0%,#0b2340e8 55%,#0b2340a6 100%),url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #e89a3c33;border-radius:50%;right:-170px;top:60px;box-shadow:0 0 0 55px #e89a3c0b,0 0 0 110px #e89a3c08}
-.hero-content{position:relative;z-index:1;padding:95px 0;max-width:760px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#ffc274;font-weight:800;font-size:.78rem;letter-spacing:.17em;text-transform:uppercase}
-.eyebrow:before{content:"";width:28px;height:2px;background:var(--orange)}
-.hero h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.06;letter-spacing:-.045em;margin:22px 0}
-.hero h1 span{color:var(--orange)}
-.hero p{font-size:1.12rem;color:#d5e0eb;max-width:650px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0}
-.hero-points{display:flex;gap:22px;flex-wrap:wrap;color:#d5e0eb;font-size:.9rem}
-.hero-points span:before{content:"✓";color:var(--orange);font-weight:900;margin-right:8px}
-.section{padding:86px 0}
-.section-head{text-align:center;max-width:720px;margin:0 auto 42px}
-.kicker{color:#b76c18;font-weight:850;letter-spacing:.17em;text-transform:uppercase;font-size:.76rem}
-.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;color:var(--navy);margin:10px 0 13px;letter-spacing:-.035em}
-.section-head p{color:var(--muted)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.about-photo{min-height:390px;border-radius:22px;background:linear-gradient(0deg,#081a3040,#081a3010),url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1100&q=85') center/cover;box-shadow:var(--shadow)}
-.about-copy h3{font-size:1.8rem;color:var(--navy);line-height:1.2;margin-bottom:15px}
-.about-copy p{color:var(--muted);margin:0 0 14px}
-.tick-list{list-style:none;margin:20px 0;display:grid;gap:9px}
-.tick-list li:before{content:"✓";color:#bd741e;font-weight:900;margin-right:10px}
-.services{background:#edf2f7}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.service-card,.info-card,.post-card,.contact-card{background:white;border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:0 8px 26px #102b490b;transition:transform .25s,box-shadow .25s}
-.service-card:hover,.info-card:hover,.post-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
-.service-icon{width:52px;height:52px;border-radius:15px;background:#fff1df;color:#b96f1c;display:grid;place-items:center;font-size:1.35rem;margin-bottom:18px}
-.service-card h3,.info-card h3{color:var(--navy);font-size:1.08rem;margin-bottom:8px}
-.service-card p,.info-card p{font-size:.92rem;color:var(--muted)}
-.split{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.info-card{padding:27px}
-.info-card .service-icon{margin-bottom:14px}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.gallery-tile{height:230px;border-radius:16px;overflow:hidden;position:relative;background:#18324e}
-.gallery-tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.gallery-tile:hover img{transform:scale(1.08)}
-.gallery-tile figcaption{position:absolute;inset:auto 0 0;padding:35px 18px 15px;color:white;font-weight:750;background:linear-gradient(transparent,#07172ce8)}
-.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.post-card .date{font-size:.76rem;color:#b76c18;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
-.post-card h3{color:var(--navy);margin:10px 0}
-.post-card p{color:var(--muted);font-size:.93rem}
-.careers{background:var(--navy);color:white}
-.careers .section-head h2{color:white}
-.careers .section-head p{color:#c4d1df}
-.career-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:start}
-.career-copy h3{font-size:1.7rem;margin-bottom:12px}
-.career-copy p,.career-copy li{color:#c7d4e2}
-.career-copy ul{padding-left:20px;margin:18px 0;display:grid;gap:8px}
-.form-card{background:white;color:var(--ink);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
-.form-card h3{font-size:1.45rem;color:var(--navy);margin-bottom:17px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:grid;gap:6px;margin-bottom:13px}
-.field.full{grid-column:1/-1}
-label{font-size:.86rem;font-weight:750;color:#34465a}
-input,select,textarea{width:100%;border:1px solid #d8e0e9;border-radius:9px;padding:12px 13px;background:#fbfcfe;color:var(--ink);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #e89a3c25}
-textarea{min-height:110px;resize:vertical}
-.consent{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:12px 0}
-.consent input{width:auto;margin-top:5px}
-.form-note{font-size:.8rem;color:var(--muted);margin-top:12px}
-.contact{background:#edf2f7}
-.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.contact-card h3{color:var(--navy);margin:10px 0}
-.contact-card p,.contact-card a{color:var(--muted);overflow-wrap:anywhere}
-.contact-card a{display:block;margin:5px 0}
-.contact-card a:hover{color:#b76c18}
-.footer{background:#061326;color:#d5e0eb;padding:55px 0 20px}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}
-.footer h3{color:white;margin-bottom:13px}
-.footer p,.footer a{color:#aebfd0;font-size:.91rem}
-.footer a{display:block;margin:7px 0}
-.footer a:hover{color:var(--orange)}
-.footer-bottom{border-top:1px solid #ffffff20;margin-top:35px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#9fb1c4}
-.floating{position:fixed;right:18px;bottom:20px;z-index:40;display:grid;gap:10px}
-.float-btn{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;color:white;background:#1b9d62;box-shadow:0 8px 25px #0003;font-weight:900}
-.float-btn.top{background:var(--orange);color:var(--navy);display:none}
-.notice{display:none;margin-top:12px;padding:11px 13px;background:#e8f7ee;color:#17683a;border-radius:9px;font-size:.9rem}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
-.reveal.visible{opacity:1;transform:none}
-@media(max-width:950px){.nav-links{gap:13px;font-size:.83rem}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.topbar .container{justify-content:center;text-align:center}.nav-wrap{min-height:70px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#081a30;padding:18px 4%;align-items:stretch;flex-direction:column;gap:0;border-top:1px solid #ffffff20}.nav-links.open{display:flex}.nav-links a{padding:12px 4px;border-bottom:1px solid #ffffff12}.nav-links .btn{margin-top:12px}.hero{min-height:590px}.hero-content{padding:75px 0}.about-grid,.career-grid{grid-template-columns:1fr}.about-photo{min-height:280px}.gallery-grid,.news-grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.grid,.gallery-grid,.news-grid,.form-grid,.footer-grid{grid-template-columns:1fr}.section{padding:65px 0}.hero h1{font-size:2.55rem}.hero p{font-size:1rem}.hero-actions .btn{width:100%}.form-card{padding:20px}.gallery-tile{height:210px}.brand{font-size:.83rem}.brand small{font-size:.59rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-<div class="topbar"><div class="container"><span>Professional security • Smart technology • Reliable protection</span><span>Call: <a href="tel:+27791680206">079 168 0206</a></span></div></div>
-<header class="site-header">
- <div class="container nav-wrap">
-  <a class="brand" href="#home"><span class="brand-mark">✦</span><span>BAKWENA BA MOGAPI<small>SECURITY PROJECTS</small></span></a>
-  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-   <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#news">Updates</a><a href="#service-request">Request service</a><a href="#careers">Careers</a><a href="#contact">Contact</a>
-   <a class="btn btn-primary" href="#quote">Request a quote</a>
-  </nav>
- </div>
-</header>
-<main>
-<section class="hero" id="home"><div class="container hero-content">
- <span class="eyebrow">Protection with purpose</span>
- <h1>SECURITY YOU CAN TRUST.<br><span>TECHNOLOGY THAT PROTECTS.</span></h1>
- <p>Bakwena Ba Mogapi Security Projects brings together security personnel, CCTV and alarm solutions, technical response and digital services for businesses and private properties.</p>
- <div class="hero-actions"><a class="btn btn-primary" href="#services">Explore our services →</a><a class="btn btn-ghost" href="#service-request">Request a service</a></div>
- <div class="hero-points"><span>Security solutions</span><span>Technology services</span><span>Client-focused support</span></div>
-</div></section>
-<section class="section" id="about"><div class="container about-grid reveal"><div class="about-photo" role="img" aria-label="Security technology and monitoring"></div><div class="about-copy"><span class="kicker">Who we are</span><h3>Protection, people and technology working together.</h3><p>Bakwena Ba Mogapi Security Projects aims to provide practical security and technology services to clients who value safety, professionalism and dependable support.</p><p>From surveillance and alarm systems to guarding and web development, our services are designed around the needs of each client.</p><ul class="tick-list"><li>Security and property protection services</li><li>CCTV and alarm installation solutions</li><li>Technology and web development</li><li>Professional client communication</li></ul><a class="btn btn-primary" href="#contact">Contact the company</a></div></div></section>
-<section class="section services" id="services"><div class="container"><div class="section-head reveal"><span class="kicker">What we do</span><h2>Our services</h2><p>Integrated security and technology services for organisations, events and private properties.</p></div><div class="grid">
- <article class="service-card reveal"><div class="service-icon">◉</div><h3>CCTV camera systems</h3><p>Camera installation, surveillance setup, maintenance and monitoring-system support.</p></article>
- <article class="service-card reveal"><div class="service-icon">♧</div><h3>Alarm installation</h3><p>Intrusion alarm installation and security alert solutions for homes and businesses.</p></article>
- <article class="service-card reveal"><div class="service-icon">➜</div><h3>Technical response</h3><p>Technical security support and response coordination for client sites.</p></article>
- <article class="service-card reveal"><div class="service-icon">♙</div><h3>Security guards</h3><p>Guarding services for commercial premises and private properties, subject to applicable requirements.</p></article>
- <article class="service-card reveal"><div class="service-icon">♟</div><h3>Bouncers & event security</h3><p>Event and venue security personnel to support safe, orderly environments.</p></article>
- <article class="service-card reveal"><div class="service-icon">⌂</div><h3>Private property security</h3><p>Property protection planning and guarding solutions tailored to site needs.</p></article>
- <article class="service-card reveal"><div class="service-icon">&lt;/&gt;</div><h3>Web development</h3><p>Responsive websites and digital platforms for businesses and organisations.</p></article>
- <article class="service-card reveal"><div class="service-icon">⬡</div><h3>Security intelligence</h3><p>Risk awareness, site assessments and security planning within lawful boundaries.</p></article>
-</div></div></section>
-<section class="section"><div class="container"><div class="section-head reveal"><span class="kicker">Our approach</span><h2>Why work with us?</h2><p>Clear communication, practical solutions and a commitment to responsible service.</p></div><div class="split"><article class="info-card reveal"><div class="service-icon">✓</div><h3>Client focused</h3><p>We listen to each client's needs and recommend solutions suited to the property or project.</p></article><article class="info-card reveal"><div class="service-icon">⌁</div><h3>Security and technology</h3><p>We bring physical security services and modern technology solutions together.</p></article><article class="info-card reveal"><div class="service-icon">◎</div><h3>Professional service</h3><p>We value accountability, respectful conduct and clear communication.</p></article></div></div></section>
-<section class="section" id="gallery"><div class="container"><div class="section-head reveal"><span class="kicker">Our work</span><h2>Gallery</h2><p>Replace these sample images with photographs of your real team, equipment and completed projects.</p></div><div class="gallery-grid">
- <figure class="gallery-tile reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80" alt="CCTV security camera"><figcaption>Surveillance systems</figcaption></figure>
- <figure class="gallery-tile reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" alt="Technical installation work"><figcaption>Technical projects</figcaption></figure>
- <figure class="gallery-tile reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Digital technology work"><figcaption>Digital solutions</figcaption></figure>
-</div></div></section>
-<section class="section" id="news"><div class="container"><div class="section-head reveal"><span class="kicker">Company updates</span><h2>News & announcements</h2><p>Company news, vacancies and project updates will appear here when published by the website administrator.</p></div><div class="news-grid"><article class="post-card reveal"><span class="date">Company update</span><h3>Welcome to our official website</h3><p>Thank you for visiting Bakwena Ba Mogapi Security Projects. Contact us to discuss your security or technology requirements.</p></article><article class="post-card reveal"><span class="date">Services</span><h3>Security and technology solutions</h3><p>Explore our service areas and get in touch to discuss a solution for your site or business.</p></article><article class="post-card reveal"><span class="date">Recruitment</span><h3>Interested in joining our team?</h3><p>Visit the careers section to send an application when opportunities are available.</p></article></div></div></section>
-<section class="section careers" id="careers"><div class="container"><div class="section-head"><span class="kicker">Join our team</span><h2>Careers & CV submissions</h2><p>Submit your details and CV for consideration when suitable opportunities are available.</p></div><div class="career-grid"><div class="career-copy"><h3>Build your future with us.</h3><p>We welcome applications from people with relevant skills, experience and a professional approach.</p><ul><li>Security guarding</li><li>Event security</li><li>CCTV and alarm technicians</li><li>Web development</li><li>Technical support</li></ul><p><strong>Note:</strong> Submission does not guarantee employment. Applicants should only provide accurate information.</p></div><div class="form-card"><h3>Submit your CV</h3><form id="cvForm"><div class="form-grid">
- <div class="field full"><label for="appName">Full name</label><input id="appName" name="name" autocomplete="name" required></div>
- <div class="field"><label for="appEmail">Email address</label><input id="appEmail" name="email" type="email" autocomplete="email" required></div>
- <div class="field"><label for="appPhone">Phone number</label><input id="appPhone" name="phone" type="tel" autocomplete="tel" required></div>
- <div class="field full"><label for="appRole">Position of interest</label><select id="appRole" name="role" required><option value="">Choose a position</option><option>Security guard</option><option>Event security</option><option>CCTV technician</option><option>Alarm technician</option><option>Web developer</option><option>Technical support</option><option>Other</option></select></div>
- <div class="field full"><label for="appCv">CV file (PDF or DOC/DOCX)</label><input id="appCv" name="cv" type="file" accept=".pdf,.doc,.docx" required></div>
- <div class="field full"><label for="appMessage">Short message (optional)</label><textarea id="appMessage" name="message" placeholder="Tell us briefly about your experience"></textarea></div>
- </div><label class="consent"><input type="checkbox" required><span>I agree that the company may use the information I submit to assess my application.</span></label><button class="btn btn-primary" type="submit">Prepare application →</button><p class="form-note">Demo form: this page does not upload or store CVs. A secure backend and privacy notice must be connected before accepting real applications.</p><div class="notice" id="cvNotice" role="status"></div></form></div></div></div></section>
-
-<section class="section services" id="service-request">
- <div class="container">
-  <div class="section-head reveal">
-   <span class="kicker">Client service portal</span>
-   <h2>Request a security or technology service</h2>
-   <p>Choose the service you need, tell us where and when you need it, and submit your request. Our team will review the details and contact you with availability and a quotation.</p>
-  </div>
-  <div class="form-card" style="max-width:900px;margin:auto">
-   <form id="serviceRequestForm">
-    <div class="form-grid">
-     <div class="field"><label for="requestName">Full name / organisation</label><input id="requestName" required placeholder="Your name or company"></div>
-     <div class="field"><label for="requestEmail">Email address</label><input id="requestEmail" type="email" required placeholder="you@example.com"></div>
-     <div class="field"><label for="requestPhone">Contact number</label><input id="requestPhone" type="tel" required placeholder="Your phone number"></div>
-     <div class="field"><label for="clientType">Who is requesting the service?</label><select id="clientType" required><option value="">Select client type</option><option>Individual / homeowner</option><option>Small business</option><option>Corporate / large company</option><option>Municipality</option><option>Government department</option><option>School / institution</option><option>Event organiser</option><option>Property manager / body corporate</option><option>Other organisation</option></select></div>
-     <div class="field full"><label for="serviceCategory">Service category</label><select id="serviceCategory" required><option value="">Choose a service category</option><option>Emergency security alert</option><option>CCTV and surveillance</option><option>Security guards and property protection</option><option>Event security and bouncers</option><option>Alarm systems and access control</option><option>Technical response and security assessment</option><option>Technology, IT and web development</option><option>Security intelligence and consultancy</option><option>Custom / multi-service project</option></select></div>
-     <div class="field full"><label for="specificService">Specific service required</label><select id="specificService" required><option value="">Select a specific service</option><optgroup label="Emergency"><option>Urgent security assistance request</option><option>Request emergency site response</option><option>Incident response coordination</option></optgroup><optgroup label="CCTV and surveillance"><option>Home CCTV installation</option><option>Business CCTV installation</option><option>Corporate / multi-site CCTV project</option><option>Municipal / government CCTV project</option><option>Remote viewing setup</option><option>CCTV maintenance or repair</option><option>Camera upgrade or expansion</option></optgroup><optgroup label="Guarding and physical security"><option>Residential security guard</option><option>Business / office security guard</option><option>Construction site guarding</option><option>Retail / shopping centre guarding</option><option>Industrial / warehouse guarding</option><option>Temporary 20-day security service</option><option>Monthly / long-term guarding contract</option><option>Private property security assessment</option></optgroup><optgroup label="Events"><option>Event security personnel</option><option>Bouncers / venue access control</option><option>Crowd management support</option><option>Festival / concert security</option><option>Corporate event security</option></optgroup><optgroup label="Alarms and access"><option>Burglar alarm installation</option><option>Alarm maintenance</option><option>Perimeter detection</option><option>Gate / door access control</option><option>Integrated alarm and CCTV solution</option></optgroup><optgroup label="Technology"><option>Website design and development</option><option>Web application / client portal</option><option>IT and network support</option><option>Security monitoring dashboard</option><option>Technology consultation</option></optgroup><optgroup label="Consultancy"><option>Security risk assessment</option><option>Site security plan</option><option>Security operations consultation</option><option>Custom multi-service project</option></optgroup></select></div>
-     <div class="field"><label for="serviceLocation">Service location / site address</label><input id="serviceLocation" required placeholder="Suburb, town and site address"></div>
-     <div class="field"><label for="serviceStart">Preferred start date</label><input id="serviceStart" type="date"></div>
-     <div class="field"><label for="serviceDuration">Expected duration</label><select id="serviceDuration" required><option value="">Choose duration</option><option>Once-off / single visit</option><option>1 day</option><option>Event / specific dates</option><option>7 days</option><option>20 days</option><option>30 days</option><option>Monthly / ongoing</option><option>Long-term contract</option><option>To be discussed</option></select></div>
-     <div class="field"><label for="peopleCount">Number of personnel / units (if applicable)</label><input id="peopleCount" type="number" min="1" placeholder="e.g. 2 guards or 8 cameras"></div>
-     <div class="field full"><label for="serviceDetails">Describe what you need</label><textarea id="serviceDetails" required placeholder="Tell us about the property, event, number of cameras or guards, site requirements, dates and any other important details."></textarea></div>
-     <div class="field full"><label for="attachments">Supporting files (optional)</label><input id="attachments" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple><small class="form-note">In this preview, files are not uploaded or stored. A secure backend is required for document and image uploads.</small></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#081a30" />
+    <meta
+      name="description"
+      content="Bakwena Ba Mogapi Security Projects — security, CCTV, alarms, guarding and technology solutions."
+    />
+    <title>Bakwena Ba Mogapi Security Projects</title>
+    <link rel="stylesheet" href="Style.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container">
+        <span
+          >Professional security • Smart technology • Reliable protection</span
+        ><span>Call: <a href="tel:+27791680206">079 168 0206</a></span>
+      </div>
     </div>
-    <label class="consent"><input type="checkbox" required><span>I confirm that the information is accurate and consent to being contacted about this service request.</span></label>
-    <button class="btn btn-primary" type="submit">Submit service request →</button>
-    <p class="form-note">Submitting a request is not a confirmed booking, emergency dispatch, contract or payment. Our team must first assess the request, confirm availability, scope and pricing, and issue an official quotation.</p>
-    <div class="notice" id="serviceRequestNotice" role="status"></div>
-   </form>
-  </div>
- </div>
-</section>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#home"
+          ><span class="brand-mark">✦</span
+          ><span>BAKWENA BA MOGAPI<small>SECURITY PROJECTS</small></span></a
+        >
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="#home">Home</a><a href="#about">About</a
+          ><a href="#services">Services</a><a href="#gallery">Gallery</a
+          ><a href="#news">Updates</a
+          ><a href="#service-request">Request service</a
+          ><a href="#careers">Careers</a><a href="#contact">Contact</a>
+          <a class="btn btn-primary" href="#quote">Request a quote</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-content">
+          <span class="eyebrow">Protection with purpose</span>
+          <h1>
+            SECURITY YOU CAN TRUST.<br /><span>TECHNOLOGY THAT PROTECTS.</span>
+          </h1>
+          <p>
+            Bakwena Ba Mogapi Security Projects brings together security
+            personnel, CCTV and alarm solutions, technical response and digital
+            services for businesses and private properties.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services"
+              >Explore our services →</a
+            ><a class="btn btn-ghost" href="#service-request"
+              >Request a service</a
+            >
+          </div>
+          <div class="hero-points">
+            <span>Security solutions</span><span>Technology services</span
+            ><span>Client-focused support</span>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="about">
+        <div class="container about-grid reveal">
+          <div
+            class="about-photo"
+            role="img"
+            aria-label="Security technology and monitoring"
+          ></div>
+          <div class="about-copy">
+            <span class="kicker">Who we are</span>
+            <h3>Protection, people and technology working together.</h3>
+            <p>
+              Bakwena Ba Mogapi Security Projects aims to provide practical
+              security and technology services to clients who value safety,
+              professionalism and dependable support.
+            </p>
+            <p>
+              From surveillance and alarm systems to guarding and web
+              development, our services are designed around the needs of each
+              client.
+            </p>
+            <ul class="tick-list">
+              <li>Security and property protection services</li>
+              <li>CCTV and alarm installation solutions</li>
+              <li>Technology and web development</li>
+              <li>Professional client communication</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Contact the company</a>
+          </div>
+        </div>
+      </section>
+      <section class="section services" id="services">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker">What we do</span>
+            <h2>Our services</h2>
+            <p>
+              Integrated security and technology services for organisations,
+              events and private properties.
+            </p>
+          </div>
+          <div class="grid">
+            <article class="service-card reveal">
+              <div class="service-icon">◉</div>
+              <h3>CCTV camera systems</h3>
+              <p>
+                Camera installation, surveillance setup, maintenance and
+                monitoring-system support.
+              </p>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-icon">♧</div>
+              <h3>Alarm installation</h3>
+              <p>
+                Intrusion alarm installation and security alert solutions for
+                homes and businesses.
+              </p>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-icon">➜</div>
+              <h3>Technical response</h3>
+              <p>
+                Technical security support and response coordination for client
+                sites.
+              </p>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-icon">♙</div>
+              <h3>Security guards</h3>
+              <p>
+                Guarding services for commercial premises and private
+                properties, subject to applicable requirements.
+              </p>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-icon">♟</div>
+              <h3>Bouncers & event security</h3>
+              <p>
+                Event and venue security personnel to support safe, orderly
+                environments.
+              </p>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-icon">⌂</div>
+              <h3>Private property security</h3>
+              <p>
+                Property protection planning and guarding solutions tailored to
+                site needs.
+              </p>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-icon">&lt;/&gt;</div>
+              <h3>Web development</h3>
+              <p>
+                Responsive websites and digital platforms for businesses and
+                organisations.
+              </p>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-icon">⬡</div>
+              <h3>Security intelligence</h3>
+              <p>
+                Risk awareness, site assessments and security planning within
+                lawful boundaries.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker">Our approach</span>
+            <h2>Why work with us?</h2>
+            <p>
+              Clear communication, practical solutions and a commitment to
+              responsible service.
+            </p>
+          </div>
+          <div class="split">
+            <article class="info-card reveal">
+              <div class="service-icon">✓</div>
+              <h3>Client focused</h3>
+              <p>
+                We listen to each client's needs and recommend solutions suited
+                to the property or project.
+              </p>
+            </article>
+            <article class="info-card reveal">
+              <div class="service-icon">⌁</div>
+              <h3>Security and technology</h3>
+              <p>
+                We bring physical security services and modern technology
+                solutions together.
+              </p>
+            </article>
+            <article class="info-card reveal">
+              <div class="service-icon">◎</div>
+              <h3>Professional service</h3>
+              <p>
+                We value accountability, respectful conduct and clear
+                communication.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker">Our work</span>
+            <h2>Gallery</h2>
+            <p>
+              Replace these sample images with photographs of your real team,
+              equipment and completed projects.
+            </p>
+          </div>
+          <div class="gallery-grid">
+            <figure class="gallery-tile reveal">
+              <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80"
+                alt="CCTV security camera"
+              />
+              <figcaption>Surveillance systems</figcaption>
+            </figure>
+            <figure class="gallery-tile reveal">
+              <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80"
+                alt="Technical installation work"
+              />
+              <figcaption>Technical projects</figcaption>
+            </figure>
+            <figure class="gallery-tile reveal">
+              <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+                alt="Digital technology work"
+              />
+              <figcaption>Digital solutions</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="news">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker">Company updates</span>
+            <h2>News & announcements</h2>
+            <p>
+              Company news, vacancies and project updates will appear here when
+              published by the website administrator.
+            </p>
+          </div>
+          <div class="news-grid">
+            <article class="post-card reveal">
+              <span class="date">Company update</span>
+              <h3>Welcome to our official website</h3>
+              <p>
+                Thank you for visiting Bakwena Ba Mogapi Security Projects.
+                Contact us to discuss your security or technology requirements.
+              </p>
+            </article>
+            <article class="post-card reveal">
+              <span class="date">Services</span>
+              <h3>Security and technology solutions</h3>
+              <p>
+                Explore our service areas and get in touch to discuss a solution
+                for your site or business.
+              </p>
+            </article>
+            <article class="post-card reveal">
+              <span class="date">Recruitment</span>
+              <h3>Interested in joining our team?</h3>
+              <p>
+                Visit the careers section to send an application when
+                opportunities are available.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section careers" id="careers">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Join our team</span>
+            <h2>Careers & CV submissions</h2>
+            <p>
+              Submit your details and CV for consideration when suitable
+              opportunities are available.
+            </p>
+          </div>
+          <div class="career-grid">
+            <div class="career-copy">
+              <h3>Build your future with us.</h3>
+              <p>
+                We welcome applications from people with relevant skills,
+                experience and a professional approach.
+              </p>
+              <ul>
+                <li>Security guarding</li>
+                <li>Event security</li>
+                <li>CCTV and alarm technicians</li>
+                <li>Web development</li>
+                <li>Technical support</li>
+              </ul>
+              <p>
+                <strong>Note:</strong> Submission does not guarantee employment.
+                Applicants should only provide accurate information.
+              </p>
+            </div>
+            <div class="form-card">
+              <h3>Submit your CV</h3>
+              <form id="cvForm">
+                <div class="form-grid">
+                  <div class="field full">
+                    <label for="appName">Full name</label
+                    ><input
+                      id="appName"
+                      name="name"
+                      autocomplete="name"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="appEmail">Email address</label
+                    ><input
+                      id="appEmail"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="appPhone">Phone number</label
+                    ><input
+                      id="appPhone"
+                      name="phone"
+                      type="tel"
+                      autocomplete="tel"
+                      required
+                    />
+                  </div>
+                  <div class="field full">
+                    <label for="appRole">Position of interest</label
+                    ><select id="appRole" name="role" required>
+                      <option value="">Choose a position</option>
+                      <option>Security guard</option>
+                      <option>Event security</option>
+                      <option>CCTV technician</option>
+                      <option>Alarm technician</option>
+                      <option>Web developer</option>
+                      <option>Technical support</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label for="appCv">CV file (PDF or DOC/DOCX)</label
+                    ><input
+                      id="appCv"
+                      name="cv"
+                      type="file"
+                      accept=".pdf,.doc,.docx"
+                      required
+                    />
+                  </div>
+                  <div class="field full">
+                    <label for="appMessage">Short message (optional)</label
+                    ><textarea
+                      id="appMessage"
+                      name="message"
+                      placeholder="Tell us briefly about your experience"
+                    ></textarea>
+                  </div>
+                </div>
+                <label class="consent"
+                  ><input type="checkbox" required /><span
+                    >I agree that the company may use the information I submit
+                    to assess my application.</span
+                  ></label
+                ><button class="btn btn-primary" type="submit">
+                  Prepare application →
+                </button>
+                <p class="form-note">
+                  Demo form: this page does not upload or store CVs. A secure
+                  backend and privacy notice must be connected before accepting
+                  real applications.
+                </p>
+                <div class="notice" id="cvNotice" role="status"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section class="section contact" id="quote"><div class="container"><div class="section-head reveal"><span class="kicker">Let's work together</span><h2>Request a quotation</h2><p>Tell us what service you need. Your email app will open with your enquiry prepared.</p></div><div class="form-card" style="max-width:760px;margin:auto"><form id="quoteForm"><div class="form-grid"><div class="field"><label for="clientName">Full name</label><input id="clientName" required></div><div class="field"><label for="clientEmail">Email</label><input id="clientEmail" type="email" required></div><div class="field"><label for="clientPhone">Phone</label><input id="clientPhone" type="tel"></div><div class="field"><label for="clientService">Service required</label><select id="clientService" required><option value="">Select a service</option><option>CCTV installation</option><option>Alarm installation</option><option>Security guards</option><option>Event security</option><option>Technical response</option><option>Web development</option><option>Security intelligence</option></select></div><div class="field full"><label for="clientMessage">How can we help?</label><textarea id="clientMessage" required></textarea></div></div><button class="btn btn-primary" type="submit">Send enquiry by email →</button></form></div></div></section>
-<section class="section" id="contact"><div class="container"><div class="section-head reveal"><span class="kicker">Get in touch</span><h2>Contact our team</h2><p>Choose the contact method or office location that suits your enquiry.</p></div><div class="contact-grid">
- <article class="contact-card reveal"><div class="service-icon">☎</div><h3>Telephone numbers</h3><a href="tel:+27791680206">079 168 0206</a><a href="tel:+27682696239">068 269 6239</a><a href="tel:+27761880897">076 188 0897</a></article>
- <article class="contact-card reveal"><div class="service-icon">✉</div><h3>Company email addresses</h3><a href="mailto:bakwenabamogapi@gmail.com">bakwenabamogapi@gmail.com</a><a href="mailto:tsprotection1@gmail.com">tsprotection1@gmail.com</a></article>
- <article class="contact-card reveal"><div class="service-icon">⌖</div><h3>Head Office</h3><p>G484, Regorogile, Sonop Section, South Africa.</p></article>
- <article class="contact-card reveal"><div class="service-icon">⌖</div><h3>Branch Office</h3><p>G311, Regorogile, Sonop, 0258, Brits 0250, South Africa.</p></article>
-</div></div></section>
-</main>
-<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="#home"><span class="brand-mark">✦</span><span>BAKWENA BA MOGAPI<small>SECURITY PROJECTS</small></span></a><p style="margin-top:18px;max-width:370px">Security services and technology solutions for businesses, events and private properties.</p></div><div><h3>Explore</h3><a href="#about">About us</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#news">News & updates</a><a href="#careers">Careers</a></div><div><h3>Contact</h3><a href="tel:+27791680206">079 168 0206</a><a href="mailto:bakwenabamogapi@gmail.com">bakwenabamogapi@gmail.com</a><a href="#contact">Head Office & Branch Office</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Bakwena Ba Mogapi Security Projects.</span><span>Security • Technology • Professionalism</span></div></div></footer>
-<div class="floating"><a class="float-btn" href="https://wa.me/27791680206" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WA</a><button class="float-btn top" id="backTop" aria-label="Back to top">↑</button></div>
-<script>
-const menuBtn=document.getElementById('menuBtn');
-const navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
-document.getElementById('year').textContent=new Date().getFullYear();
-const backTop=document.getElementById('backTop');
-window.addEventListener('scroll',()=>{backTop.style.display=window.scrollY>450?'grid':'none';});
-backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-document.getElementById('cvForm').addEventListener('submit',e=>{e.preventDefault();const file=document.getElementById('appCv').files[0];const notice=document.getElementById('cvNotice');if(!file)return;if(file.size>5*1024*1024){notice.style.display='block';notice.textContent='Please choose a CV smaller than 5 MB.';return;}notice.style.display='block';notice.textContent='Your form is working in preview mode, but no CV has been sent or stored. A secure application server must be connected before accepting submissions.';});
-document.getElementById('quoteForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('clientName').value;const email=document.getElementById('clientEmail').value;const phone=document.getElementById('clientPhone').value;const service=document.getElementById('clientService').value;const message=document.getElementById('clientMessage').value;const subject=encodeURIComponent('Website enquiry - '+service);const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nPhone: '+phone+'\nService: '+service+'\n\nMessage:\n'+message);window.location.href='mailto:bakwenabamogapi@gmail.com?subject='+subject+'&body='+body;});
+      <section class="section services" id="service-request">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker">Client service portal</span>
+            <h2>Request a security or technology service</h2>
+            <p>
+              Choose the service you need, tell us where and when you need it,
+              and submit your request. Our team will review the details and
+              contact you with availability and a quotation.
+            </p>
+          </div>
+          <div class="form-card" style="max-width: 900px; margin: auto">
+            <form id="serviceRequestForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="requestName">Full name / organisation</label
+                  ><input
+                    id="requestName"
+                    required
+                    placeholder="Your name or company"
+                  />
+                </div>
+                <div class="field">
+                  <label for="requestEmail">Email address</label
+                  ><input
+                    id="requestEmail"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                  />
+                </div>
+                <div class="field">
+                  <label for="requestPhone">Contact number</label
+                  ><input
+                    id="requestPhone"
+                    type="tel"
+                    required
+                    placeholder="Your phone number"
+                  />
+                </div>
+                <div class="field">
+                  <label for="clientType">Who is requesting the service?</label
+                  ><select id="clientType" required>
+                    <option value="">Select client type</option>
+                    <option>Individual / homeowner</option>
+                    <option>Small business</option>
+                    <option>Corporate / large company</option>
+                    <option>Municipality</option>
+                    <option>Government department</option>
+                    <option>School / institution</option>
+                    <option>Event organiser</option>
+                    <option>Property manager / body corporate</option>
+                    <option>Other organisation</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="serviceCategory">Service category</label
+                  ><select id="serviceCategory" required>
+                    <option value="">Choose a service category</option>
+                    <option>Emergency security alert</option>
+                    <option>CCTV and surveillance</option>
+                    <option>Security guards and property protection</option>
+                    <option>Event security and bouncers</option>
+                    <option>Alarm systems and access control</option>
+                    <option>Technical response and security assessment</option>
+                    <option>Technology, IT and web development</option>
+                    <option>Security intelligence and consultancy</option>
+                    <option>Custom / multi-service project</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="specificService">Specific service required</label
+                  ><select id="specificService" required>
+                    <option value="">Select a specific service</option>
+                    <optgroup label="Emergency">
+                      <option>Urgent security assistance request</option>
+                      <option>Request emergency site response</option>
+                      <option>Incident response coordination</option>
+                    </optgroup>
+                    <optgroup label="CCTV and surveillance">
+                      <option>Home CCTV installation</option>
+                      <option>Business CCTV installation</option>
+                      <option>Corporate / multi-site CCTV project</option>
+                      <option>Municipal / government CCTV project</option>
+                      <option>Remote viewing setup</option>
+                      <option>CCTV maintenance or repair</option>
+                      <option>Camera upgrade or expansion</option>
+                    </optgroup>
+                    <optgroup label="Guarding and physical security">
+                      <option>Residential security guard</option>
+                      <option>Business / office security guard</option>
+                      <option>Construction site guarding</option>
+                      <option>Retail / shopping centre guarding</option>
+                      <option>Industrial / warehouse guarding</option>
+                      <option>Temporary 20-day security service</option>
+                      <option>Monthly / long-term guarding contract</option>
+                      <option>Private property security assessment</option>
+                    </optgroup>
+                    <optgroup label="Events">
+                      <option>Event security personnel</option>
+                      <option>Bouncers / venue access control</option>
+                      <option>Crowd management support</option>
+                      <option>Festival / concert security</option>
+                      <option>Corporate event security</option>
+                    </optgroup>
+                    <optgroup label="Alarms and access">
+                      <option>Burglar alarm installation</option>
+                      <option>Alarm maintenance</option>
+                      <option>Perimeter detection</option>
+                      <option>Gate / door access control</option>
+                      <option>Integrated alarm and CCTV solution</option>
+                    </optgroup>
+                    <optgroup label="Technology">
+                      <option>Website design and development</option>
+                      <option>Web application / client portal</option>
+                      <option>IT and network support</option>
+                      <option>Security monitoring dashboard</option>
+                      <option>Technology consultation</option>
+                    </optgroup>
+                    <optgroup label="Consultancy">
+                      <option>Security risk assessment</option>
+                      <option>Site security plan</option>
+                      <option>Security operations consultation</option>
+                      <option>Custom multi-service project</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="serviceLocation"
+                    >Service location / site address</label
+                  ><input
+                    id="serviceLocation"
+                    required
+                    placeholder="Suburb, town and site address"
+                  />
+                </div>
+                <div class="field">
+                  <label for="serviceStart">Preferred start date</label
+                  ><input id="serviceStart" type="date" />
+                </div>
+                <div class="field">
+                  <label for="serviceDuration">Expected duration</label
+                  ><select id="serviceDuration" required>
+                    <option value="">Choose duration</option>
+                    <option>Once-off / single visit</option>
+                    <option>1 day</option>
+                    <option>Event / specific dates</option>
+                    <option>7 days</option>
+                    <option>20 days</option>
+                    <option>30 days</option>
+                    <option>Monthly / ongoing</option>
+                    <option>Long-term contract</option>
+                    <option>To be discussed</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="peopleCount"
+                    >Number of personnel / units (if applicable)</label
+                  ><input
+                    id="peopleCount"
+                    type="number"
+                    min="1"
+                    placeholder="e.g. 2 guards or 8 cameras"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="serviceDetails">Describe what you need</label
+                  ><textarea
+                    id="serviceDetails"
+                    required
+                    placeholder="Tell us about the property, event, number of cameras or guards, site requirements, dates and any other important details."
+                  ></textarea>
+                </div>
+                <div class="field full">
+                  <label for="attachments">Supporting files (optional)</label
+                  ><input
+                    id="attachments"
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    multiple
+                  /><small class="form-note"
+                    >In this preview, files are not uploaded or stored. A secure
+                    backend is required for document and image uploads.</small
+                  >
+                </div>
+              </div>
+              <label class="consent"
+                ><input type="checkbox" required /><span
+                  >I confirm that the information is accurate and consent to
+                  being contacted about this service request.</span
+                ></label
+              >
+              <button class="btn btn-primary" type="submit">
+                Submit service request →
+              </button>
+              <p class="form-note">
+                Submitting a request is not a confirmed booking, emergency
+                dispatch, contract or payment. Our team must first assess the
+                request, confirm availability, scope and pricing, and issue an
+                official quotation.
+              </p>
+              <div class="notice" id="serviceRequestNotice" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </section>
 
-document.getElementById('serviceRequestForm').addEventListener('submit',e=>{
- e.preventDefault();
- const notice=document.getElementById('serviceRequestNotice');
- const data={
-  name:document.getElementById('requestName').value,
-  email:document.getElementById('requestEmail').value,
-  phone:document.getElementById('requestPhone').value,
-  client:document.getElementById('clientType').value,
-  category:document.getElementById('serviceCategory').value,
-  service:document.getElementById('specificService').value,
-  location:document.getElementById('serviceLocation').value,
-  start:document.getElementById('serviceStart').value,
-  duration:document.getElementById('serviceDuration').value,
-  quantity:document.getElementById('peopleCount').value,
-  details:document.getElementById('serviceDetails').value
- };
- const subject=encodeURIComponent('Service request - '+data.service);
- const body=encodeURIComponent(
-  'SERVICE REQUEST (subject to company confirmation)\\n\\n'+
-  'Name / organisation: '+data.name+'\\nEmail: '+data.email+'\\nPhone: '+data.phone+
-  '\\nClient type: '+data.client+'\\nCategory: '+data.category+'\\nService: '+data.service+
-  '\\nLocation: '+data.location+'\\nPreferred start: '+(data.start||'Not specified')+
-  '\\nDuration: '+data.duration+'\\nPersonnel / units: '+(data.quantity||'Not specified')+
-  '\\n\\nDetails:\\n'+data.details+
-  '\\n\\nNote: This is an enquiry only. Please confirm availability, scope, price and next steps.'
- );
- notice.style.display='block';
- notice.textContent='Your email app will open with the service request prepared. The request is not booked or dispatched until the company confirms it.';
- window.location.href='mailto:tsprotection1@gmail.com?subject='+subject+'&body='+body;
-});
-
-</script>
-</body>
+      <section class="section contact" id="quote">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker">Let's work together</span>
+            <h2>Request a quotation</h2>
+            <p>
+              Tell us what service you need. Your email app will open with your
+              enquiry prepared.
+            </p>
+          </div>
+          <div class="form-card" style="max-width: 760px; margin: auto">
+            <form id="quoteForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="clientName">Full name</label
+                  ><input id="clientName" required />
+                </div>
+                <div class="field">
+                  <label for="clientEmail">Email</label
+                  ><input id="clientEmail" type="email" required />
+                </div>
+                <div class="field">
+                  <label for="clientPhone">Phone</label
+                  ><input id="clientPhone" type="tel" />
+                </div>
+                <div class="field">
+                  <label for="clientService">Service required</label
+                  ><select id="clientService" required>
+                    <option value="">Select a service</option>
+                    <option>CCTV installation</option>
+                    <option>Alarm installation</option>
+                    <option>Security guards</option>
+                    <option>Event security</option>
+                    <option>Technical response</option>
+                    <option>Web development</option>
+                    <option>Security intelligence</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="clientMessage">How can we help?</label
+                  ><textarea id="clientMessage" required></textarea>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">
+                Send enquiry by email →
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker">Get in touch</span>
+            <h2>Contact our team</h2>
+            <p>
+              Choose the contact method or office location that suits your
+              enquiry.
+            </p>
+          </div>
+          <div class="contact-grid">
+            <article class="contact-card reveal">
+              <div class="service-icon">☎</div>
+              <h3>Telephone numbers</h3>
+              <a href="tel:+27791680206">079 168 0206</a
+              ><a href="tel:+27682696239">068 269 6239</a
+              ><a href="tel:+27761880897">076 188 0897</a>
+            </article>
+            <article class="contact-card reveal">
+              <div class="service-icon">✉</div>
+              <h3>Company email addresses</h3>
+              <a href="mailto:bakwenabamogapi@gmail.com"
+                >bakwenabamogapi@gmail.com</a
+              ><a href="mailto:tsprotection1@gmail.com"
+                >tsprotection1@gmail.com</a
+              >
+            </article>
+            <article class="contact-card reveal">
+              <div class="service-icon">⌖</div>
+              <h3>Head Office</h3>
+              <p>G484, Regorogile, Sonop Section, South Africa.</p>
+            </article>
+            <article class="contact-card reveal">
+              <div class="service-icon">⌖</div>
+              <h3>Branch Office</h3>
+              <p>G311, Regorogile, Sonop, 0258, Brits 0250, South Africa.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="#home"
+              ><span class="brand-mark">✦</span
+              ><span>BAKWENA BA MOGAPI<small>SECURITY PROJECTS</small></span></a
+            >
+            <p style="margin-top: 18px; max-width: 370px">
+              Security services and technology solutions for businesses, events
+              and private properties.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <a href="#about">About us</a><a href="#services">Services</a
+            ><a href="#gallery">Gallery</a><a href="#news">News & updates</a
+            ><a href="#careers">Careers</a>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <a href="tel:+27791680206">079 168 0206</a
+            ><a href="mailto:bakwenabamogapi@gmail.com"
+              >bakwenabamogapi@gmail.com</a
+            ><a href="#contact">Head Office & Branch Office</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >© <span id="year"></span> Bakwena Ba Mogapi Security
+            Projects.</span
+          ><span>Security • Technology • Professionalism</span>
+        </div>
+      </div>
+    </footer>
+    <div class="floating">
+      <a
+        class="float-btn"
+        href="https://wa.me/27791680206"
+        target="_blank"
+        rel="noopener"
+        aria-label="Chat on WhatsApp"
+        >WA</a
+      ><button class="float-btn top" id="backTop" aria-label="Back to top">
+        ↑
+      </button>
+    </div>
+    <script src="Script.js"></script>
+  </body>
 </html>

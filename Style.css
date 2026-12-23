@@ -99,6 +99,16 @@ img {
   color: var(--orange);
   font-size: 1.35rem;
 }
+.brand-mark {
+  flex-shrink: 0; /* stops the logo getting squashed on phones */
+  overflow: hidden; /* keeps the image inside the rounded corners */
+  background: white;
+}
+.brand-mark img {
+  width: 100%;
+  height: 90%;
+  object-fit: center; /* shows the whole logo without cropping */
+}
 .brand small {
   display: block;
   color: #b7c7d8;
